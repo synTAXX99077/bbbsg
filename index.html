@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="tab-content active" id="auth-section">
+                <h1>Login</h1>
+                <p class="subtitle">Sign in once to buy and sell.</p>
+                <form id="authForm" class="loginForm">
+                    <div class="form-group">
+                        <label for="authEmail">Email:</label>
+                        <input 
+                            type="email" 
+                            id="authEmail" 
+                            name="email" 
+                            placeholder="Enter your email" 
+                            required
+                        >
+                        <span class="error" id="authEmailError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="authPassword">Password:</label>
+                        <input 
+                            type="password" 
+                            id="authPassword" 
+                            name="password" 
+                            placeholder="Enter your password" 
+                            required
+                        >
+                        <span class="error" id="authPasswordError"></span>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Login</button>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <div class="signup-link">
+                        Don't have an account? <a href="#">Create an account</a>
+                    </div>
+                </form>
+                
+                <div class="success-message" id="authSuccessMessage"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

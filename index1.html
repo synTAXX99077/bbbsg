@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookSwap - Peer-to-Peer Book Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>BookSwap</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="buy">
+                    <i class="fas fa-shopping-cart"></i> Buy Books
+                </button>
+                <button class="nav-btn" data-section="sell">
+                    <i class="fas fa-tag"></i> Sell Books
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <!-- Side panel removed -->
+    <main class="main-content">
+        <!-- Buy Section -->
+        <section id="buy-section" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-book-reader"></i> Find Your Next Read</h2>
+                    <p>Browse through books from sellers near you</p>
+                </div>
+
+                <!-- Search and Filter Controls -->
+                <div class="controls-panel">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search by title, author, or keywords...">
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="location-filter">
+                                <i class="fas fa-map-marker-alt"></i> Location
+                <!-- Auth panel removed -->
+                            </label>
+                            <select id="location-filter">
+                                <option value="">All Locations</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="condition-filter">
+                                <i class="fas fa-star"></i> Condition
+                            </label>
+                            <select id="condition-filter">
+                                <option value="">All Conditions</option>
+                                <option value="new">New</option>
+                                <option value="like-new">Like New</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>
+                                <input type="checkbox" id="hide-sold"> Hide Sold Books
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Catalogue -->
+                <div id="books-container" class="books-grid">
+                    <div class="empty-state">
+                        <i class="fas fa-book"></i>
+                        <h3>No books available yet</h3>
+                        <p>Be the first to list a book!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Section -->
+        <section id="sell-section" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2><i class="fas fa-hand-holding-usd"></i> List Your Book</h2>
+                    <p>Share your books with the community</p>
+                </div>
+
+                <!-- Sell Book Form -->
+                <div class="form-container">
+                    <form id="sell-form" class="sell-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="book-title">
+                                    <i class="fas fa-book"></i> Book Title *
+                                </label>
+                                <input type="text" id="book-title" required placeholder="Enter book title">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="book-author">
+                                    <i class="fas fa-user-edit"></i> Author *
+                                </label>
+                                <input type="text" id="book-author" required placeholder="Enter author name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="book-condition">
+                                    <i class="fas fa-star"></i> Condition *
+                                </label>
+                                <select id="book-condition" required>
+                                    <option value="">Select condition</option>
+                                    <option value="new">New</option>
+                                    <option value="like-new">Like New</option>
+                                    <option value="good">Good</option>
+                                    <option value="fair">Fair</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="book-price">
+                                    <i class="fas fa-dollar-sign"></i> Price *
+                                </label>
+                                <input type="number" id="book-price" required min="0" step="0.01" placeholder="0.00">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="book-image">
+                                    <i class="fas fa-image"></i> Book Cover Image *
+                                </label>
+                                <input type="file" id="book-image" required accept="image/*">
+                                <small>Upload a photo of your book cover (JPG, PNG, etc.)</small>
+                                <div id="image-preview" class="image-preview"></div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="book-description">
+                                    <i class="fas fa-align-left"></i> Description
+                                </label>
+                                <textarea id="book-description" rows="3" placeholder="Brief description of the book..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="seller-name">
+                                    <i class="fas fa-user"></i> Your Name *
+                                </label>
+                                <input type="text" id="seller-name" required placeholder="Enter your name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="seller-phone">
+                                    <i class="fas fa-phone"></i> Phone Number *
+                                </label>
+                                <input type="tel" id="seller-phone" required placeholder="(123) 456-7890">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="seller-email">
+                                    <i class="fas fa-envelope"></i> Email *
+                                </label>
+                                <input type="email" id="seller-email" required placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="seller-location">
+                                    <i class="fas fa-map-marker-alt"></i> Location *
+                                </label>
+                                <input type="text" id="seller-location" required placeholder="City, State">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus-circle"></i> List Book
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
